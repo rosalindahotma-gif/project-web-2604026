@@ -56,3 +56,40 @@ function registerSeats(requested) {
   registered = registered + requested;
   return `Berhasil. Total terdaftar sekarang ${registered}.`;
 }
+const seatForm = document.querySelector("#seatForm");
+const seatRequestInput = document.querySelector("#seatRequest");
+const seatMessage = document.querySelector("#seatMessage");
+
+function setStatus(message, type) {
+  if (!seatMessage) return;
+  seatMessage.textContent = message;
+  seatMessage.classList.remove("neutral", "success", "error");
+  seatMessage.classList.add(type);
+}
+
+if (seatForm && seatRequestInput && seatMessage) {
+  seatForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const rawValue = seatRequestInput.value.trim();
+    const requested = Number(rawValue);
+    const remaining = maxSeats - registered;
+
+    if (rawValue === "" || !Number.isInteger(requested) || requested <= 0) {
+      setStatus("Masukkan jumlah kursi bulat lebih dari 0.", "error");
+      return;
+    }
+
+    const result = checkSeats(requested);
+
+    if (requested <= remaining) {
+      setStatus(result, "success");
+    } else {
+      setStatus(result, "error");
+    }
+  });
+
+  seatRequestInput.addEventListener("input", function () {
+    setStatus("Nilai berubah. Tekan Cek Kursi untuk memeriksa.", "neutral");
+  });
+}

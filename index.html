@@ -14,8 +14,6 @@
   <!-- Bagian F: Tambahkan tombol ini di bagian pendaftaran / hero / area yang sesuai -->
   <button id="checkSeatBtn" type="button">Cek Sisa Kursi</button>
 
-</body>
-</html>
   <header>
     <p>PROJECT APLIKASI WEB</p>
     <h1>TechStarter Day 2026</h1>
@@ -72,6 +70,23 @@
         <li>Mendiagnosis link dan gambar yang gagal.</li>
         <li>Menyimpan perkembangan project dengan Git.</li>
       </ul>
+      <section id="registration" class="registration-card" aria-labelledby="registrationTitle">
+      <h2 id="registrationTitle">Cek Ketersediaan Kursi</h2>
+      <form id="seatForm">
+        <label for="seatRequest">Jumlah kursi yang dibutuhkan</label>
+        <input
+          id="seatRequest"
+          name="seatRequest"
+          type="number"
+          min="1"
+          step="1"
+          required
+        >
+        <button type="submit">Cek Kursi</button>
+      </form>
+      <p id="seatMessage" class="status neutral" aria-live="polite">
+        Masukkan jumlah kursi lalu tekan Cek Kursi.
+      </p>
     </section>
   </main>
 
