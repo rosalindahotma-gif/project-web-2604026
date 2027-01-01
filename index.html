@@ -87,6 +87,22 @@
       <p id="seatMessage" class="status neutral" aria-live="polite">
         Masukkan jumlah kursi lalu tekan Cek Kursi.
       </p>
+    <section id="registrasi" aria-labelledby="registrationTitle">
+        <h2 id="registrationTitle">Daftar Registrasi</h2>
+        <p id="registrationSummary">0 registrasi · 0/40 kursi terpakai · sisa 40</p>
+        <p id="registrationStatus" role="status" aria-live="polite"></p>
+        <ul id="registrationList"></ul>
+
+      <form id="registrationForm">
+        <label for="participantName">Nama peserta</label>
+        <input id="participantName" type="text" required maxlength="60">
+
+       <label for="seatRequest">Jumlah kursi</label>
+       <input id="seatRequest" type="number" min="1" step="1" required>
+
+       <button id="submitRegBtn" type="submit">Simpan Registrasi</button>
+       <button id="cancelEditBtn" type="button" hidden>Batal Edit</button>
+      </form>
     </section>
   </main>
 
